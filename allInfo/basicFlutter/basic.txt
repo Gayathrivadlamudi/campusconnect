@@ -35,6 +35,10 @@ print(hi[1])  = 1
 we can get the length of list by using listname.length
 
 we can add elements to the list by listName.add("hiiiii")
+ List<String> fruits = ['Apple', 'Banana', 'Mango'];
+
+  print(fruits.contains('Banana')); // Output: true
+  print(fruits.contains('Grapes')); // Output: false
 
 we can remove elements in list also
 listName.remove("banana")
@@ -346,6 +350,100 @@ Status: Project skill profile created successfully
   print("Team Member 2 skills: $member2Skills");
   // Print combined skills, total count, overlapping skills, and status
 }
+
+
+
+Set difference
+
+it creates a new set containg all the elements from setA which doesnt exists in setB
+
+  var setA = {'Apple', 'Banana', 'Mango'};
+  var setB = {'Banana', 'Orange', 'Grapes'};
+
+  // Items in setA that are NOT in setB
+  var onlyInA = setA.difference(setB);
+
+  void main() {
+    var fruits = {'Apple', 'Banana', 'Mango'};
+
+    bool wasRemoved = fruits.remove('Banana');
+
+    print(wasRemoved); // Output: true
+    print(fruits);     // Output: {Apple, Mango}
+  }
+
+
+  fruits.removeAll({'Apple', 'Mango'}); // Removes both
+
+  var numbers = {1, 2, 3, 4, 5};
+  numbers.removeWhere((n) => n > 3); // Result: {1, 2, 3}
+
+
+we can access the map eleemnts using keys and values or entries
+
+Map<String, int> studentScores = {
+ 'Alice': 85,
+ 'Bob': 92,
+ 'Charlie': 78
+};
+
+for (var entry in studentScores.entries) {
+  print('${entry.key} scored ${entry.value} points');
+}
+
+or
+
+for(var key in studentscores.keys){
+ print('key scored ${studentScores[key]} points');
+}
+
+or in advanced way we can do it as
+
+studentScores.forEach((key,val){
+ print('$name scored $score points');
+});
+
+
+nested map:it simply a map inside map
+it stores related info in structed way.the outer map stores the main key value,the inner
+map stores additional info related to the key
+if we want to store multiple details of a user we use nested maps
+
+Map<String, Map<String, String>> userProfiles = {
+  'alice': {
+    'email': 'alice@gmail.com',
+    'city': 'Hyderabad'
+  },
+  'bob': {
+    'email': 'bob@gmail.com',
+    'city': 'Bangalore'
+  }
+};
+
+
+accesing muliple maps
+we use multiple square brackets to access the nested maps
+the first bracket is for to access outer map and second bracket is to acces the inner map
+
+print(userProfiles['alice']!['email']);
+
+
+. What is the use of ! in Dart?
+if the key doesnt exits in map it returns null so we use null assertion ! which tells dart
+that we are sure that there is a value
+
+so what happens if the outer key is null
+print(userProfiles['john']!['email']);
+first lookup will returns nulll, using ! on null value will cause runtime error
+
+so we use ? which safely handles null value
+print(userProfiles['john']?['email']);
+
+
+
+
+
+
 
 
 
